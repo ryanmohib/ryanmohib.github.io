@@ -13,12 +13,12 @@
   padding: 0;
 }
 html {
-  scroll-behavior: smooth;
+  /* scroll-behavior: smooth; */
   scroll-padding-top: 70px;
 }
 body {
   background-color: var(--background);
-  height: 1000px;
+  /* height: 1000px; */
   padding-top: 60px;
   font-family: "JetBrains Mono", monospace;
 }
@@ -74,7 +74,10 @@ a {
 }
 
 .nav {
-  transition: all 0.3s ease-in-out;
+  transition: transform 0.3s ease-in-out;
+  transition: box-shadow 0.3s ease-in-out;
+  transition: background-color 0.3s ease-in-out;
+  transition: color 0.3s ease-in-out;
 }
 .nav-links {
   display: flex;
@@ -88,7 +91,7 @@ a {
 .nav-link {
   color: var(--muted);
   font-size: 15px;
-  transition: all 0.4s;
+  transition: color 0.4s;
 }
 .nav-link:hover,
 .nav-link:focus {
@@ -133,7 +136,8 @@ a {
   background-color: whitesmoke;
   margin: 5px 0;
   opacity: 0.8;
-  transition: all 0.3s ease-in-out;
+  transition: transform 0.3s ease-in-out;
+  transition: opacity 0.3s ease-in-out;
 }
 .nav-open {
   transform: translateX(0);
@@ -158,137 +162,186 @@ a {
 }
 
 .main {
-  position: relative;
-  min-height: calc(100vh - 60px);
-}
-
-.cart-1 {
-  position: absolute;
+  /* position: relative;
+  min-height: calc(100vh - 60px); */
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 64px 40px;
+  /* margin: 20px; */
+}
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.cart-1 {
+  /* position: absolute; */
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  width: 400px;
-  height: 40px;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  width: fit-content;
+  /* width: 400px;
+  height: 40px; */
   border: 1px solid var(--border);
   border-radius: 50px;
-  left: 40px;
-  top: 100px;
+  /* left: 40px;
+  top: 100px; */
   position: relative;
 }
 .cart-1 p {
-  text-align: center;
+  /* text-align: center; */
   color: var(--muted);
   font-size: small;
 }
 .cart-1 svg {
-  position: absolute;
-  left: 25px;
+  /* position: absolute;
+  left: 25px; */
   color: var(--accent);
-  font-size: xx-large;
+  /* font-size: xx-large; */
 }
-
-.cart-2 {
-  width: 300px;
-  height: 150px;
-  border: 1px solid var(--border);
-  left: 120px;
-  top: 330px;
-  border-radius: 20px;
-  position: absolute;
+.tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
-.cart-2 p {
-  padding-left: 20px;
-  padding-top: 15px;
-  font-size: small;
-  color: var(--muted);
-}
-.cart-2 .title {
-  font-size: 0.7rem;
+.tags li {
+  padding: 6px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 10px;
+  font-size: 0.85rem;
   color: var(--text);
+  background-color: var(--surface);
 }
 .cercle {
   color: var(--accent);
 }
-h1 {
-  position: absolute;
-  top: 200px;
-  left: 40px;
+.hero-text h1 {
+  /* position: absolute; */
+  /* top: 200px;
+  left: 40px; */
   color: var(--text);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+.accent {
+  color: var(--accent);
+  display: block;
+}
+.hero-text .intro {
+  color: var(--accent);
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
 }
 .main .desc {
-  position: absolute;
-  top: 280px;
-  left: 80px;
+  /* position: absolute; */
+  /* top: 280px;
+  left: 80px; */
   color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 60ch;
 }
-.main .projects {
-  position: absolute;
-  top: 500px;
-  left: 110px;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+.main .btn-primary {
+  /* position: relative; */
+  /* top: 500px;
+  left: 110px; */
   background-color: var(--accent);
   color: var(--background);
-  width: 150px;
-  height: 40px;
+  /* width: 150px;
+  height: 40px; */
   border-radius: 10px;
   border: 1px solid var(--border);
-  padding-right: 40px;
-  transition: all 0.3s ease-in-out;
+  /* padding-right: 40px; */
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
 }
-.main .projects .arrow {
+.main .btn-primary .arrow {
   display: inline-block;
   color: var(--background);
-  position: absolute;
-  left: 125px;
-  bottom: 8px;
-  transition: all 0.3s ease-in-out;
+  /* position: absolute; */
+  /* left: 125px;
+  bottom: 8px; */
+  transition: color 0.3s ease-in-out;
 }
-.projects p {
-  font-size: small;
-  padding-top: 10px;
-  padding-left: 6px;
-}
-
-.main .contact {
-  position: absolute;
-  top: 500px;
-  left: 280px;
+.main .btn-secondary {
+  /* position: relative; */
+  /* top: 500px;
+  left: 280px; */
   background-color: var(--surface);
   color: var(--accent);
-  width: 150px;
-  height: 40px;
+  /* width: 150px;
+  height: 40px; */
   border-radius: 10px;
   border: 1px solid var(--border);
-  padding-right: 40px;
-  transition: all 0.3s ease-in-out;
+  /* padding-right: 40px; */
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
 }
-.contact p {
-  font-size: small;
-  padding-left: 30px;
-  padding-top: 10px;
+.actions {
+  display: flex;
+  gap: 15px;
 }
-.projects:hover {
+.arrow{
+  transform: all 0.3s ease;
+}
+.btn-primary:hover {
   transform: scale(1.05);
   background-color: var(--primary);
   color: var(--text);
-  .arrow {
-    color: var(--text);
-  }
+  box-shadow: rgba(56, 189, 248, 0.35);
 }
-.contact:hover {
+.btn-primary:hover{
+  .arrow{
+    color: var(--text);
+    transform: translateX(4px);
+  }
+} 
+.btn-secondary:hover {
   transform: scale(1.05);
   background-color: var(--background);
   color: var(--text);
+  box-shadow: rgba(56, 189, 248, 0.35);
 }
-.main {
+
+main {
   border-bottom: 1px solid var(--border);
 }
-img {
+.poster img {
   width: 300px;
-  margin-top: 40px;
-  position: absolute;
-  right: 40px;
+  height:auto;
+  object-fit: cover;
+  object-position: center 25%;
+  border: 1px solid var(--border);
+  /* margin-top: 40px; */
+  /* position: absolute; */
+  /* right: 40px; */
   border-radius: 15px;
-  box-shadow: 0px 0px 15px 1px var(--border);
+  box-shadow: 0px 0px 60px rgba(56, 189, 248, 0.35)
 }
 @media (max-width: 600px) {
   .header_content {
